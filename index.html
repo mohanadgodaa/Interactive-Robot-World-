@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive Robot World</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h2 class="logo">Interactive Robot World</h2>
+    <nav>
+      <button class="nav-btn active" data-target="home">Home</button>
+      <button class="nav-btn" data-target="scene2d">2D Scene</button>
+      <button class="nav-btn" data-target="scene3d">3D Scene</button>
+      <button class="nav-btn" data-target="game">Robot Game</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="page active">
+      <div class="hero">
+        <h1>Interactive Robot World</h1>
+        <p>A computer graphics project with three parts: a 2D city drawn on an HTML Canvas, a 3D robot built with Three.js (WebGL), and a small collecting game. Every part uses transformations, animation, keyboard and mouse events.</p>
+      </div>
+      <div class="cards">
+        <button class="card" data-target="scene2d"><h3>2D Scene</h3><p>Canvas city with a walking robot. Move with arrow keys, click to jump, eyes follow the mouse.</p></button>
+        <button class="card" data-target="scene3d"><h3>3D Scene</h3><p>Lit 3D robot with shadows. Walk, rotate the camera, scale, recolor, and bend the arm joints.</p></button>
+        <button class="card" data-target="game"><h3>Robot Game</h3><p>Collect all 8 batteries and dodge the red mines. You have 3 lives.</p></button>
+      </div>
+      <p class="concepts">Concepts shown: 2D graphics, 3D graphics, translation, rotation, scaling, animation, keyboard events, mouse events, lighting, hierarchical 3D transformations.</p>
+    </section>
+
+    <section id="scene2d" class="page">
+      <h2>2D Scene</h2>
+      <canvas id="canvas2d" width="900" height="500"></canvas>
+      <div class="panel">
+        <div class="group"><span>Animation</span>
+          <button id="btn2dStart">Start</button><button id="btn2dStop">Stop</button></div>
+        <div class="group"><span>Color</span>
+          <button class="swatch color2d" data-color="#00e5ff" style="background:#00e5ff"></button>
+          <button class="swatch color2d" data-color="#ff4081" style="background:#ff4081"></button>
+          <button class="swatch color2d" data-color="#76ff03" style="background:#76ff03"></button>
+          <button class="swatch color2d" data-color="#ffab40" style="background:#ffab40"></button></div>
+        <div class="group"><span>Scale</span>
+          <button id="btn2dSmaller">-</button><button id="btn2dBigger">+</button></div>
+        <div class="group"><span>Speed</span><input type="range" id="speed2d" min="1" max="10" value="4"></div>
+        <div class="group"><span>Rotate (tilt)</span><input type="range" id="tilt2d" min="-30" max="30" value="0"></div>
+      </div>
+      <p class="hint">Keys: Left/Right arrows (or A/D) walk, Space or Up jumps. Mouse: move to make the eyes follow, click to jump and make sparks.</p>
+    </section>
+
+    <section id="scene3d" class="page">
+      <h2>3D Scene</h2>
+      <div id="threeContainer"></div>
+      <div class="panel">
+        <div class="group"><span>Move</span>
+          <button class="hold" data-key="arrowup">Forward</button>
+          <button class="hold" data-key="arrowleft">Left</button>
+          <button class="hold" data-key="arrowdown">Back</button>
+          <button class="hold" data-key="arrowright">Right</button>
+          <button class="hold" data-key=" ">Jump</button></div>
+        <div class="group"><span>Color</span>
+          <button class="swatch color3d" data-color="#00e5ff" style="background:#00e5ff"></button>
+          <button class="swatch color3d" data-color="#ff4081" style="background:#ff4081"></button>
+          <button class="swatch color3d" data-color="#76ff03" style="background:#76ff03"></button>
+          <button class="swatch color3d" data-color="#ffab40" style="background:#ffab40"></button></div>
+        <div class="group"><span>Size <b id="scaleLabel3d">1.0x</b></span>
+          <button id="btn3dSmaller">-</button><button id="btn3dBigger">+</button></div>
+        <div class="group"><span>Speed</span><input type="range" id="speed3d" min="1" max="10" value="4"></div>
+        <div class="group"><span>Right shoulder</span><input type="range" id="shoulder3d" min="0" max="160" value="10"></div>
+        <div class="group"><span>Right elbow</span><input type="range" id="elbow3d" min="0" max="120" value="10"></div>
+        <div class="group"><span>Extras</span>
+          <button id="btnWave">Wave</button><button id="btnSpin">Spin</button>
+          <button id="btnLights">Lights on/off</button><button id="btnResetCam">Reset camera</button></div>
+      </div>
+      <p class="hint">Keys: W A S D or arrow keys walk, Space jumps. Mouse: drag to rotate the camera, wheel to zoom, right-drag to pan.</p>
+    </section>
+
+    <section id="game" class="page">
+      <h2>Robot Adventure</h2>
+      <div class="hud">Batteries: <b id="gameScore">0 / 8</b> &nbsp; Lives: <b id="gameLives">3</b> &nbsp; Time: <b id="gameTime">0</b>s</div>
+      <div class="game-wrap">
+        <canvas id="gameCanvas" width="900" height="500"></canvas>
+        <div id="gameOverlay" class="overlay"><div><h3>Ready?</h3><p>Collect all batteries and avoid the red mines.</p></div></div>
+      </div>
+      <div class="panel">
+        <div class="group"><button id="btnGameStart">Start</button><button id="btnGameRestart">Restart</button></div>
+      </div>
+      <p class="hint">Keys: arrow keys or W A S D to move.</p>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/scene2d.js"></script>
+  <script src="js/scene3d.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/init.js"></script>
+</body>
+</html>
